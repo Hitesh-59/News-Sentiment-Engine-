@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/raw/*.json
+data/news_sentiment.db
+models/*.pkl
+models/*.model
+reports/*.csv
+.ipynb_checkpoints/
