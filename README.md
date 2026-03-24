@@ -1,6 +1,15 @@
 # News Sentiment Trading Signal Engine
 
-An end-to-end NLP + quant pipeline that transforms financial news flow into testable long/short trading signals.
+Turn financial news and social text into testable **LONG/SHORT/HOLD** trading signals using NLP, then evaluate performance with backtesting metrics.
+
+## Why this project matters
+- Financial text is noisy and unstructured; this project converts it into structured, tradable signals.
+- It combines lexicon, classical ML, and transformer-based sentiment models in one reproducible pipeline.
+- It includes automated tests and a dashboard for practical demonstration.
+
+## Final Report (Pinned)
+- Full project write-up: [`reports/Project_Final_Report.md`](reports/Project_Final_Report.md)
+- Word report version: `reports/Final_Report.docx`
 
 ## Architecture
 
@@ -14,41 +23,65 @@ An end-to-end NLP + quant pipeline that transforms financial news flow into test
                |
      [feature_engineering.py]
                |
- [VADER | ML | FinBERT | Ensemble]
+[VADER | ML | FinBERT | Ensemble]
                |
        [signal_generator.py]
                |
          [backtester.py]
                |
- [SQLite/report CSV] -> [Streamlit dashboard]
+[SQLite/report CSV] -> [Streamlit dashboard]
 ```
 
-## Prerequisites
-- Python 3.10+
-- NewsAPI + Reddit API keys
+## Tech Stack
+- Python, pandas, NumPy, scikit-learn
+- spaCy, NLTK, VADER, transformers (FinBERT)
+- SQLite, Streamlit, pytest
 
-## Installation
-1. `pip install -r requirements.txt`
-2. `python -m spacy download en_core_web_sm`
-3. Copy `.env.example` to `.env`
+## How to run (Interview/Recruiter quick start)
 
-## Usage
-- `python -m src.scraper`
-- `python -m src.preprocessor`
-- `python -m src.sentiment_models`
-- `python -m src.signal_generator`
-- `python -m src.backtester`
-- `streamlit run dashboard/app.py`
+### 1) Setup
+```bash
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+```
+
+Copy `.env.example` to `.env` and fill required keys:
+- `NEWS_API_KEY`
+- `REDDIT_CLIENT_ID`
+- `REDDIT_CLIENT_SECRET`
+- `REDDIT_USER_AGENT`
+
+### 2) Run the pipeline
+```bash
+python -m src.scraper
+python -m src.preprocessor
+python -m src.sentiment_models
+python -m src.signal_generator
+python -m src.backtester
+```
+
+### 3) Launch dashboard
+```bash
+streamlit run dashboard/app.py
+```
+
+### 4) Run tests
+```bash
+python -m pytest -q
+```
 
 ## Project structure
 | Path | Purpose |
 |---|---|
-| `src/` | Core pipeline modules |
-| `notebooks/` | EDA/modelling/backtesting notebooks |
-| `tests/` | Unit tests |
-| `dashboard/` | Streamlit app |
+| `src/` | Core data, NLP, signal, and backtest modules |
+| `tests/` | Unit tests for preprocessor, signal logic, and backtester |
+| `dashboard/` | Streamlit app for exploration and metrics |
+| `notebooks/` | EDA, modelling, and backtesting notebooks |
+| `reports/` | Final report, docx, and result artifacts |
 
-## Model comparison results (placeholder)
+## Current results (placeholders in repo)
+
+### Model comparison
 | Model | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|
 | VADER | 0.58 | 0.55 | 0.56 | 0.61 |
@@ -57,7 +90,7 @@ An end-to-end NLP + quant pipeline that transforms financial news flow into test
 | FinBERT | 0.69 | 0.66 | 0.67 | 0.74 |
 | Ensemble | 0.72 | 0.69 | 0.70 | 0.78 |
 
-## Backtest results (placeholder)
+### Backtest summary
 | Metric | Value |
 |---|---:|
 | Sharpe Ratio | 1.21 |
@@ -66,9 +99,10 @@ An end-to-end NLP + quant pipeline that transforms financial news flow into test
 | Cumulative Return | 18.4% |
 | Trades | 412 |
 
-## Limitations and future work
-- Noisy headlines and social-media regimes can degrade performance.
-- Add drift monitoring, intraday bars, and execution slippage models.
+## Known limitations
+- Current published metrics are placeholders and should be replaced by final experiment outputs.
+- Performance can vary with market regime shifts and news quality.
+- Execution assumptions (slippage/liquidity) are simplified.
 
 ## License
 MIT
